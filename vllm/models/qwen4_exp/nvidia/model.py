@@ -1332,3 +1332,9 @@ __all__ = [
     "Qwen4ExpModel",
     "Qwen4ExpSparseMoeBlock",
 ]
+
+# Opt-in native Rootformer v26 3-pillar + CUDA causal aligner hook
+# (zero overhead when VLLM_ROOTFORMER_V26_ENABLE / VLLM_ROOTFORMER_V26_ADAPTER is unset)
+from .rootformer_v26 import register as _register_rootformer_v26  # noqa: E402
+
+_register_rootformer_v26()
